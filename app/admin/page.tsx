@@ -1209,6 +1209,7 @@ function ProductEditDrawer({
   // Pre-fill when product changes
   useEffect(() => {
     if (!product || !open) return;
+    console.log("product.imageUrl", product.imageUrl);
     setName(product.name ?? "");
     setPrice(product.price != null ? String(product.price) : "");
     setCategory(product.category ?? "");

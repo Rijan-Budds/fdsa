@@ -50,35 +50,42 @@ const upload = multer({
   },
 });
 
-export default function handler(req: NextApiRequest, res: NextApiResponse) {
+const runMiddleware = (
+  req: NextApiRequest,
+  res: NextApiResponse,
+  fn: (...args: any[]) => void
+) => {
+  return new Promise((resolve, reject) => {
+    fn(req, res, (result: any) => {
+      if (result instanceof Error) {
+        return reject(result);
+      }
+      return resolve(result);
+    });
+  });
+};
+
+export default async function handler(
+  req: NextApiRequest,
+  res: NextApiResponse
+) {
   if (req.method !== "POST") {
     res.setHeader("Allow", "POST");
     return res.status(405).json({ error: "Method not allowed" });
   }
 
-  return new Promise<void>((resolve) => {
-    upload.single("file")(req as any, res as any, (err: any) => {
-      if (err instanceof multer.MulterError) {
-        res.status(400).json({ error: err.message });
-        return resolve();
-      }
-
-      if (err) {
-        res.status(400).json({ error: err.message || "Upload failed" });
-        return resolve();
-      }
-
-      const file = (req as any).file as any;
-
-      if (!file) {
-        res.status(400).json({ error: "No file uploaded" });
-        return resolve();
-      }
-
-      // This URL can be used directly in <img src={...}> tags
-      const url = `/uploads/${file.filename}`;
-      res.status(200).json({ url });
-      return resolve();
-    });
-  });
+  try {
+    await runMiddleware(req, res, upload.single("file"));
+    const file = (req as any).file;
+    if (!file) {
+      return res.status(400).json({ error: "No file uploaded" });
+    }
+    const url = `/uploads/${file.filename}`;
+    return res.status(200).json({ url });
+  } catch (err: any) {
+    if (err instanceof multer.MulterError) {
+      return res.status(400).json({ error: err.message });
+    }
+    return res.status(500).json({ error: err.message || "Upload failed" });
+  }
 }
