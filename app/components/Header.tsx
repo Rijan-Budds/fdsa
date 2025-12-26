@@ -53,39 +53,59 @@ const Header: React.FC = () => {
         position: "sticky",
         top: 0,
         zIndex: 30,
+        margin: "0 0 0.5rem 0",
         padding: "1rem 1.5rem",
-        boxShadow: "0 2px 6px rgba(0,0,0,0.1)",
+        boxShadow: "0 4px 10px rgba(0,0,0,0.12)",
         display: "flex",
         justifyContent: "space-between",
         alignItems: "center",
         gap: "1rem",
         backgroundColor: "white",
+        borderRadius: "0 0 1rem 1rem",
         flexWrap: "wrap",
       }}
     >
       {/* Logo / brand */}
       <Link href="/" style={{ textDecoration: "none", color: "inherit" }}>
-        <div style={{ display: "flex", alignItems: "center", gap: "0.4rem" }}>
+        <div style={{ display: "flex", alignItems: "center", gap: "0.5rem" }}>
           <span
             aria-hidden="true"
             style={{
-              width: 24,
-              height: 24,
+              width: 32,
+              height: 32,
               borderRadius: 9999,
-              background: "#16a34a",
+              background:
+                "linear-gradient(135deg, #16a34a 0%, #22c55e 50%, #84cc16 100%)",
               display: "inline-flex",
               alignItems: "center",
               justifyContent: "center",
               color: "white",
-              fontSize: 14,
+              fontSize: 16,
               fontWeight: 700,
+              boxShadow: "0 2px 6px rgba(0,0,0,0.25)",
             }}
           >
-            OF
+            FO
           </span>
-          <h1 style={{ fontSize: "1.3rem", fontWeight: 700 }}>
-            Online Food Ordering
-          </h1>
+          <div>
+            <div
+              style={{
+                fontSize: "1.1rem",
+                fontWeight: 700,
+                lineHeight: 1.1,
+              }}
+            >
+              Food Ordering
+            </div>
+            <div
+              style={{
+                fontSize: "0.75rem",
+                color: "#6b7280",
+              }}
+            >
+              Online delivery
+            </div>
+          </div>
         </div>
       </Link>
 
@@ -360,6 +380,26 @@ const Header: React.FC = () => {
                   zIndex: 50,
                 }}
               >
+                {user.role === "admin" && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setUserMenuOpen(false);
+                      router.push("/admin");
+                    }}
+                    style={{
+                      width: "100%",
+                      textAlign: "left",
+                      padding: "0.4rem 0.9rem",
+                      border: "none",
+                      background: "transparent",
+                      cursor: "pointer",
+                      fontSize: "0.9rem",
+                    }}
+                  >
+                    Admin dashboard
+                  </button>
+                )}
                 <button
                   type="button"
                   onClick={() => {

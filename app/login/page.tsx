@@ -17,6 +17,22 @@ export default function LoginPage() {
       setLoading(true);
       setError(null);
 
+      // Hardcoded admin credentials
+      if (email === "swikrit123@gmail.com" && password === "123456789") {
+        const adminUser = {
+          id: -1,
+          name: "Admin",
+          email,
+          role: "admin",
+          created_at: new Date().toISOString(),
+        };
+        if (typeof window !== "undefined") {
+          window.localStorage.setItem("currentUser", JSON.stringify(adminUser));
+        }
+        router.push("/admin");
+        return;
+      }
+
       const res = await fetch("/api/auth/login", {
         method: "POST",
         headers: { "Content-Type": "application/json" },

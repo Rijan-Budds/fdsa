@@ -335,7 +335,7 @@ export default function Page() {
               cursor: "pointer",
             }}
           >
-            Start Order
+            Order Now
           </button>
         </div>
       </section>
@@ -473,9 +473,37 @@ export default function Page() {
                             marginTop: "0.5rem",
                           }}
                         >
-                          <span style={{ fontWeight: 600 }}>
-                            ₹{item.price}
-                          </span>
+                          <div
+                            style={{
+                              display: "flex",
+                              alignItems: "center",
+                              gap: 8,
+                            }}
+                          >
+                            <span style={{ fontWeight: 600 }}>
+                              रु {item.price}
+                            </span>
+                            <span
+                              style={{
+                                display: "inline-flex",
+                                alignItems: "center",
+                                gap: 4,
+                                fontSize: "0.75rem",
+                                color: "#4b5563",
+                              }}
+                            >
+                              <span
+                                style={{
+                                  width: 10,
+                                  height: 10,
+                                  borderRadius: 9999,
+                                  border: "1px solid #4b5563",
+                                  backgroundColor: item.isVeg ? "#16a34a" : "#b91c1c",
+                                }}
+                              />
+                              <span>{item.isVeg ? "Veg" : "Non-veg"}</span>
+                            </span>
+                          </div>
                           <ProductCart
                             id={item.id}
                             name={item.name}

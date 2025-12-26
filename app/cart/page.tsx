@@ -39,7 +39,7 @@ export default function CartPage() {
                 <div>
                   <div style={{ fontWeight: 600 }}>{item.name}</div>
                   <div style={{ fontSize: "0.9rem", opacity: 0.85 }}>
-                    ₹{item.price} × {item.quantity} = ₹{item.price * item.quantity}
+                    रु {item.price} × {item.quantity} = रु {item.price * item.quantity}
                   </div>
                 </div>
                 <button
@@ -70,7 +70,7 @@ export default function CartPage() {
               borderTop: "1px solid rgba(0,0,0,0.08)",
             }}
           >
-            <div style={{ fontWeight: 700, fontSize: "1rem" }}>Total: ₹{total}</div>
+            <div style={{ fontWeight: 700, fontSize: "1rem" }}>Total: रु {total}</div>
             <button
               onClick={clearCart}
               style={{

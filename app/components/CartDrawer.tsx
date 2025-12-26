@@ -108,7 +108,7 @@ const CartDrawer: React.FC<CartDrawerProps> = ({ open, onClose }) => {
                           opacity: 0.8,
                         }}
                       >
-                        ₹{item.price} × {item.quantity} = ₹{item.price * item.quantity}
+                        रु {item.price} × {item.quantity} = रु {item.price * item.quantity}
                       </div>
                     </div>
                     <button
@@ -139,7 +139,7 @@ const CartDrawer: React.FC<CartDrawerProps> = ({ open, onClose }) => {
                   }}
                 >
                   <span>Total</span>
-                  <span>₹{total}</span>
+                  <span>रु {total}</span>
                 </div>
                 <div
                   style={{

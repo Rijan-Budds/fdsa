@@ -90,7 +90,7 @@ export default function CheckoutPage() {
       ) : (
         <>
           <p style={{ marginBottom: "0.5rem" }}>
-            Items in cart: {items.length} | Total: ₹{total}
+            Items in cart: {items.length} | Total: रु {total}
           </p>
 
           <form onSubmit={handleSubmit} style={{ display: "grid", gap: "0.75rem" }}>
